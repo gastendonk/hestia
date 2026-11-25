@@ -112,3 +112,6 @@ grafanaNotAccessible=Grafana is not accessible
 Source=Source
 SelectTargetGrafana=Please select a target Grafana instance:
 MapDatasource=Please map the data sources:
+AlleAn=Check all
+AlleAus=Uncheck all
+DeleteAllSilences=Delete all silences

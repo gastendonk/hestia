@@ -9,7 +9,6 @@ encoding//src/main/resources/templates/AddMTPage.html=UTF-8
 encoding//src/main/resources/templates/AddSecretPage.html=UTF-8
 encoding//src/main/resources/templates/AlertsPage.html=UTF-8
 encoding//src/main/resources/templates/DeliverPage.html=UTF-8
-encoding//src/main/resources/templates/DoSilencePage.html=UTF-8
 encoding//src/main/resources/templates/EditAlertGroupPage.html=UTF-8
 encoding//src/main/resources/templates/EditAlertRulePage.html=UTF-8
 encoding//src/main/resources/templates/EditEnvironmentPage.html=UTF-8

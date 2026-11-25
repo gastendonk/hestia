@@ -56,7 +56,6 @@ import hestia.prometheus.alert.rule.AddAlertRulePage;
 import hestia.prometheus.alert.rule.DeleteAlertRuleAction;
 import hestia.prometheus.alert.rule.DuplicateAlertRuleAction;
 import hestia.prometheus.alert.rule.EditAlertRulePage;
-import hestia.prometheus.queryalerts.DoSilencePage;
 import hestia.prometheus.queryalerts.QueryalertsAndSilencesPage;
 import hestia.prometheus.silences.DeleteSilenceAction;
 import hestia.special.jenkins.JenkinsTelemetry;
@@ -70,7 +69,7 @@ import hestia.web.base.HestiaPageInitializer;
 import spark.Spark;
 
 public class HestiaWebapp extends RouteDefinitions {
-    public static final String VERSION = "0.6.1";
+    public static final String VERSION = "0.7.0";
     public static HestiaConfig config;
     public static OtcProcess otcProcess;
     
@@ -108,8 +107,7 @@ public class HestiaWebapp extends RouteDefinitions {
         get("/otc/log", OtcLogPage.class);
         form("/otc/options", EditOtcOptsPage.class);
         
-        get("/qas", QueryalertsAndSilencesPage.class);
-        form("/qas/silence/:alertname", DoSilencePage.class);
+        form("/qas", QueryalertsAndSilencesPage.class);
         get("/qas/expire-silence/:id", DeleteSilenceAction.class);
 
         form("/tablesort/:id/:col", TableSortAction.class);

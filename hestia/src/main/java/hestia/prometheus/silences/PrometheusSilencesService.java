@@ -97,4 +97,8 @@ public class PrometheusSilencesService {
     public void expireSilence(String id) {
         new REST(alertmanagerHost + ENDPOINT1 + id).delete().close();
     }
+    
+    public void expireAllSilences() {
+        getSilences().forEach(silence -> expireSilence(silence.getId()));
+    }
 }

@@ -7,14 +7,32 @@
         
         <h2>{{N.QueryAlerts}} <span class="badge">{{n1}}</span></h2>
         {{if queryalerts}}
-            {{table1}}
-        {{else}} - {{N.none}} -
+            <form method="post">
+	            {{table1}}
+	            <p>
+	                <a onclick="toggleAll(false)" class="btn btn-sm btn-default">{{N.AlleAus}}</a>
+	                <a onclick="toggleAll(true)" class="btn btn-sm btn-default br">{{N.AlleAn}}</a>
+	                <span class="br">{{N.endLabel}}:</span><input type="text" name="end"
+	                   style="width: 70px; display: inline;" class="form-control br" value="4"></input>
+	                <button type="submit" class="btn btn-sm btn-default br">{{N.DoSilence}}</button>
+	            </p>
+            </form>
+        {{else}}
+            - {{N.none}} -
         {{/if}}
         
         <hr><h2>{{N.Silences}} <span class="badge">{{n2}}</span></h2>
         {{if silences}}
             {{table2}}
-        {{else}} - {{N.none}} -
+            <p><a href="/qas/expire-silence/_all" class="btn btn-sm btn-default">{{N.DeleteAllSilences}}</a>
+        {{else}}
+            - {{N.none}} -
         {{/if}}
     </div>
 </div>
+
+<script>
+function toggleAll(checked) {
+    document.querySelectorAll('input[name="ids"]').forEach(cb => cb.checked = checked);
+}
+</script>

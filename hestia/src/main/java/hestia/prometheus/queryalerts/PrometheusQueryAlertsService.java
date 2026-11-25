@@ -11,6 +11,7 @@ import hestia.prometheus.silences.Silence;
  */
 public class PrometheusQueryAlertsService {
     private static final String ENDPOINT = "/api/v1/alerts";
+    public static final String FIRING_SILENCED = "firing/silenced";
     private final String prometheusHost;
 
     /**
@@ -40,7 +41,7 @@ public class PrometheusQueryAlertsService {
                 String x = "alertname=" + alert.getAlertName();
                 for (Silence silence : silences) {
                     if (silence.getMatchersString().equals(x)) {
-                        alert.setAlertState("firing/silenced");
+                        alert.setAlertState(FIRING_SILENCED);
                         break;
                     }
                 }

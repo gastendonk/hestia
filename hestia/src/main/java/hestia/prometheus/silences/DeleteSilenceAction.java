@@ -9,8 +9,13 @@ public class DeleteSilenceAction extends HAction {
     protected void execute() {
         String id = ctx.pathParam("id");
 
-        new PrometheusSilencesService(HestiaWebapp.config.getAlertmanagerHost()).expireSilence(id);
-        
+        PrometheusSilencesService sv = new PrometheusSilencesService(HestiaWebapp.config.getAlertmanagerHost());
+        if ("_all".equals(id)) {
+            sv.expireAllSilences();
+        } else {
+            sv.expireSilence(id);
+        }
+
         ctx.redirect("/qas");
     }
 }

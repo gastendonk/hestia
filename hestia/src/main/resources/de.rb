@@ -112,3 +112,6 @@ grafanaNotAccessible=Zugriff auf Grafana nicht möglich
 Source=Quelle
 SelectTargetGrafana=Bitte Ziel Grafana auswählen:
 MapDatasource=Bitte Datenquellen zuordnen:
+AlleAn=Alle an
+AlleAus=Alle aus
+DeleteAllSilences=Alle Silences löschen
