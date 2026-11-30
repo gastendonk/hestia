@@ -18,7 +18,6 @@ import github.soltaufintel.amalia.base.StringService;
 import github.soltaufintel.amalia.rest.REST;
 import hestia.HestiaWebapp;
 import hestia.base.IBranch;
-import hestia.base.ShellScriptExecutor;
 import hestia.environment.Environment;
 import hestia.environment.EnvironmentDAO;
 import hestia.git.GitRepository;
@@ -120,7 +119,7 @@ public class ExchangeService {
         var json = GsonFactory.create().toJson(data);
 
         ContentType ct;
-        if (ShellScriptExecutor.isWindows()) {
+        if (FileService.isWindows()) {
             ct = ContentType.create("application/json", Charset.forName("cp1252"));
             url += "?enc=win";
         } else {
@@ -206,7 +205,7 @@ public class ExchangeService {
             data.put(dao1.getFile(), dao1.json(envs));
         } finally {
             if (workspace != null) {
-                FileService.deleteFolder(workspace);
+                FileService.deleteDirectory(workspace);
             }
         }
         return data;

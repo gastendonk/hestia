@@ -104,7 +104,7 @@ public class GitRepository implements IRepository {
     public File checkout(String branch, String tag) {
         try {
             File folder = Files.createTempDirectory("checkout_" + tag).toFile();
-            FileService.deleteFolder(folder);
+            FileService.deleteDirectory(folder);
             folder.getParentFile().mkdirs();
             var withOtherFolder = new RepositoryDefinitionImpl(rd.getUrl(), rd.getUser(), rd.getPassword(), folder);
             var repo = new Repository(withOtherFolder);

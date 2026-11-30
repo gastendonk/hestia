@@ -19,7 +19,7 @@ public class EnvironmentsTest {
     public void insert() {
         // Prepare
         var folder = new File(f + "/insert");
-        FileService.deleteFolder(folder);
+        FileService.deleteDirectory(folder);
         IRepository repo = new FileRepository(folder);
         
         // Test
@@ -40,7 +40,7 @@ public class EnvironmentsTest {
     public void update() {
         // Prepare
         var folder = new File(f + "/update");
-        FileService.deleteFolder(folder);
+        FileService.deleteDirectory(folder);
         IRepository repo = new FileRepository(folder);
         Environment env = new Environment();
         env.setId(IdGenerator.createId25());
@@ -62,7 +62,7 @@ public class EnvironmentsTest {
     public void delete() {
         // Prepare
         var folder = new File(f + "/delete");
-        FileService.deleteFolder(folder);
+        FileService.deleteDirectory(folder);
         IRepository repo = new FileRepository(folder);
         Environment env = new Environment();
         env.setId(IdGenerator.createId25());

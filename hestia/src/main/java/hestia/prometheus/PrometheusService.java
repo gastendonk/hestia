@@ -15,11 +15,11 @@ import java.util.stream.Collectors;
 import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;
 
+import github.soltaufintel.amalia.base.ShellScriptExecutor;
 import github.soltaufintel.amalia.base.StringService;
 import github.soltaufintel.amalia.rest.REST;
 import hestia.HestiaWebapp;
 import hestia.base.IBranch;
-import hestia.base.ShellScriptExecutor;
 import hestia.prometheus.alert.AlertGroup;
 import hestia.prometheus.alert.AlertRulesYamlBuilder;
 

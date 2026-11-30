@@ -10,8 +10,8 @@ import github.soltaufintel.amalia.base.FileService;
 import github.soltaufintel.amalia.base.IdGenerator;
 import github.soltaufintel.amalia.git.Repository;
 import github.soltaufintel.amalia.git.RepositoryDefinition;
+import github.soltaufintel.amalia.web.config.IConfig;
 import hestia.HestiaWebapp;
-import hestia.base.IConfig;
 import hestia.config.HestiaConfig;
 import hestia.environment.Environment;
 import hestia.environment.EnvironmentDAO;
@@ -26,7 +26,7 @@ public class GitPersistenceTest {
     public void solo() throws Exception {
         // ICH WILL DEN TEST ORDNER SEHEN K�NNEN!
         File mainTempFolder = new File(BASEDIR + "/1_solo");
-        FileService.deleteFolder(mainTempFolder);
+        FileService.deleteDirectory(mainTempFolder);
         mainTempFolder.mkdirs();
         
         // REMOTE GIT REPO
@@ -62,7 +62,7 @@ public class GitPersistenceTest {
     public void dao() throws Exception {
         // ICH WILL DEN TEST ORDNER SEHEN K�NNEN!
         File mainTempFolder = new File(BASEDIR + "/2_dao");
-        FileService.deleteFolder(mainTempFolder);
+        FileService.deleteDirectory(mainTempFolder);
         mainTempFolder.mkdirs();
         
         // REMOTE GIT REPO
@@ -93,7 +93,7 @@ public class GitPersistenceTest {
     public void config() throws Exception {
         // ICH WILL DEN TEST ORDNER SEHEN K�NNEN!
         File mainTempFolder = new File(BASEDIR + "/3_config");
-        FileService.deleteFolder(mainTempFolder);
+        FileService.deleteDirectory(mainTempFolder);
         mainTempFolder.mkdirs();
         
         // REMOTE GIT REPO

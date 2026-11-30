@@ -10,8 +10,8 @@ import java.util.Map;
 import org.pmw.tinylog.Logger;
 
 import github.soltaufintel.amalia.base.StringService;
+import github.soltaufintel.amalia.web.config.IConfig;
 import hestia.base.IBranch;
-import hestia.base.IConfig;
 import hestia.environment.EnvironmentDAO;
 import hestia.git.GitRepository;
 import hestia.grafana.GrafanaDAO;
@@ -30,7 +30,7 @@ public class HestiaConfig {
     private final Map<String, IRepository> repositories = new HashMap<>();
     private final String title;
     private final String repo;
-    private final File baseFolder;
+    private final File baseFolder; // TODO rename to baseDir
     /** "1": instance is in cloud mode, value: address of cloud instance */
     private final String cloud;
     private final String otelcolContribDownloadUrl;

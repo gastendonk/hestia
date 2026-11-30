@@ -20,10 +20,10 @@ import org.pmw.tinylog.Level;
 import org.pmw.tinylog.Logger;
 
 import github.soltaufintel.amalia.base.FileService;
+import github.soltaufintel.amalia.base.ShellScriptExecutor;
 import github.soltaufintel.amalia.web.image.IBinaryDataLoader;
 import hestia.HestiaWebapp;
 import hestia.base.IBranch;
-import hestia.base.ShellScriptExecutor;
 import hestia.otc.model.MonitoredTarget;
 import hestia.otc.model.MonitoredTargetDAO;
 import hestia.otc.opts.OtcOptsDAO;
@@ -63,7 +63,7 @@ public class OtcService {
             Logger.debug("(2) config.yaml: " + FileService.loadPlainTextFile(configFile));
             var sc = new ShellScriptExecutor();
             var exe = HestiaWebapp.config.getOtelcolContrib();
-            var win = ShellScriptExecutor.isWindows();
+            var win = FileService.isWindows();
             var cmd = envvars(secrets, win) //
                     + (win ? "@" : "") + exe.getAbsolutePath() + " validate" //
                     + " --config=" + configFile.getAbsolutePath();

@@ -34,7 +34,7 @@ public class GrafanasPage extends HPage {
         String link = "/{{branch}}/grafana/{{i.id}}/";
         Cols cols = Cols.of(
                 Col.si("Name", "name"),
-                new Col("Host", "<a href=\"{{i.host}}\" target=\"_blank\">{{i.host}}</a>").sortable("host"),
+                Col.si("Host", "host", "{{i.host}}", "_blank"),
                 new Col("", "<a href=\"" + link + "edit\" class=\"btn btn-xs btn-default\"><i class=\"fa fa-pencil\"></i> {{N.Edit}}</a>"
                         + " <a href=\"/" + link + "delete\" class=\"btn btn-xs btn-danger\""
                         + " onclick=\"return confirm('{{N.Delete}}?');\" title=\"{{N.Delete}}\"><i class=\"fa fa-trash-o\"></i></a>"));
