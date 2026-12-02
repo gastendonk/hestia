@@ -180,7 +180,7 @@ public class HestiaWebapp extends RouteDefinitions {
             startOTC();
         }
         if (config.getSpecial().contains(",JENKINS,")) {
-            JenkinsTelemetry.init("hestia", "http://localhost:4317");
+            JenkinsTelemetry.init("hestia", "http://localhost:4318");
             JenkinsTelemetryTimer.jenkinsUrl = "https://jenkins.intern.x-map.de";
             Timer.INSTANCE.createTimer(JenkinsTelemetryTimer.class, "0 * * * * ?"); // alle 60 Sekunden
             Logger.info("Jenkins metrics activated");

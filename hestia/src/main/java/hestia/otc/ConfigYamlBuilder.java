@@ -35,7 +35,7 @@ public class ConfigYamlBuilder {
         return "receivers:\n" //
                 + "  otlp:\n" //
                 + "      protocols:\n" //
-                + "        grpc: { endpoint: \"0.0.0.0:4317\" }\n" //
+                //+ "        grpc: { endpoint: \"0.0.0.0:4317\" }\n" //
                 + "        http: { endpoint: \"0.0.0.0:4318\" }\n" //
                 + server() //
                 + oracle() //

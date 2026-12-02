@@ -29,7 +29,6 @@ public class OtcConfigBuilderTest {
                 receivers:
                   otlp:
                       protocols:
-                        grpc: { endpoint: "0.0.0.0:4317" }
                         http: { endpoint: "0.0.0.0:4318" }
                   prometheus:
                       config:
@@ -157,7 +156,6 @@ public class OtcConfigBuilderTest {
                 receivers:
                   otlp:
                       protocols:
-                        grpc: { endpoint: "0.0.0.0:4317" }
                         http: { endpoint: "0.0.0.0:4318" }
                 
                 processors:
@@ -234,7 +232,6 @@ public class OtcConfigBuilderTest {
                 receivers:
                   otlp:
                       protocols:
-                        grpc: { endpoint: "0.0.0.0:4317" }
                         http: { endpoint: "0.0.0.0:4318" }
                 
                 processors:

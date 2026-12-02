@@ -8,7 +8,7 @@ import org.pmw.tinylog.Logger;
 import github.soltaufintel.amalia.base.StringService;
 import github.soltaufintel.amalia.timer.AbstractTimer;
 import io.opentelemetry.api.metrics.Meter;
-import io.opentelemetry.exporter.otlp.metrics.OtlpGrpcMetricExporter;
+import io.opentelemetry.exporter.otlp.http.metrics.OtlpHttpMetricExporter;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.export.PeriodicMetricReader;
@@ -20,7 +20,7 @@ public class JenkinsTelemetry {
 
     public static void init(String serviceName, String otlpEndpoint) {
         Resource resource = Resource.getDefault();
-        OtlpGrpcMetricExporter metricExporter = OtlpGrpcMetricExporter.builder()
+        OtlpHttpMetricExporter metricExporter = OtlpHttpMetricExporter.builder()
                 .setEndpoint(otlpEndpoint) // z.B. "http://localhost:4317"
                 .build();
         SdkMeterProvider meterProvider = SdkMeterProvider.builder()
