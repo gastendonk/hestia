@@ -3,8 +3,6 @@ package hestia.special.jenkins;
 import java.time.Duration;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.pmw.tinylog.Logger;
-
 import github.soltaufintel.amalia.base.StringService;
 import github.soltaufintel.amalia.timer.AbstractTimer;
 import io.opentelemetry.api.metrics.Meter;
@@ -51,7 +49,6 @@ public class JenkinsTelemetry {
             if (!StringService.isNullOrEmpty(jenkinsUrl)) {
                 var workers = new JenkinsService().loadWorkers(jenkinsUrl);
                 workers.removeIf(i -> !i.ok());
-                Logger.info("workers: " + workers.size()); // XXX raus
                 updateWorkerCount(workers.size());
             }
         }

@@ -68,7 +68,7 @@ import hestia.web.base.HestiaPageInitializer;
 import spark.Spark;
 
 public class HestiaWebapp extends RouteDefinitions {
-    public static final String VERSION = "0.8.0";
+    public static final String VERSION = "0.8.1";
     public static HestiaConfig config;
     public static OtcProcess otcProcess;
     
@@ -180,7 +180,7 @@ public class HestiaWebapp extends RouteDefinitions {
             startOTC();
         }
         if (config.getSpecial().contains(",JENKINS,")) {
-            JenkinsTelemetry.init("hestia", "http://localhost:4318");
+            JenkinsTelemetry.init("hestia", "http://localhost:4318/v1/metrics");
             JenkinsTelemetryTimer.jenkinsUrl = "https://jenkins.intern.x-map.de";
             Timer.INSTANCE.createTimer(JenkinsTelemetryTimer.class, "0 * * * * ?"); // alle 60 Sekunden
             Logger.info("Jenkins metrics activated");
